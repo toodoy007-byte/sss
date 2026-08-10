@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Renewal Checklist — ทีม S</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root{
+  --bg:#F4F5F1;
+  --surface:#FFFFFF;
+  --ink:#151B18;
+  --ink-soft:#5C665F;
+  --ink-faint:#8B9389;
+  --line:#DFE3DA;
+  --line-soft:#EBEDE7;
+  --accent:#146B4E;
+  --accent-soft:#E1F1EA;
+  --accent-line:#BFE0D2;
+  --warn:#A9640C;
+  --warn-soft:#FBEEDC;
+  --danger:#B23A3A;
+  --danger-soft:#FBEAEA;
+  --radius:10px;
+}
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+  font-size:14px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 64px;}
+
+.topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  flex-wrap:wrap;
+  gap:16px;
+  margin-bottom:22px;
+}
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11.5px;
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--accent);
+  font-weight:600;
+  margin:0 0 6px;
+}
+h1{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:26px;
+  font-weight:700;
+  margin:0;
+  letter-spacing:-.01em;
+}
+.sub{color:var(--ink-soft);font-size:13px;margin-top:4px;}
+
+.stats{display:flex;gap:10px;flex-wrap:wrap;}
+.stat{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:10px 16px;
+  min-width:96px;
+}
+.stat .n{font-family:'Space Grotesk',sans-serif;font-size:22px;font-weight:700;line-height:1;}
+.stat .l{font-size:11px;color:var(--ink-soft);margin-top:5px;}
+.stat.done .n{color:var(--accent);}
+.stat.pending .n{color:var(--warn);}
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  flex-wrap:wrap;
+  margin:22px 0 14px;
+}
+.search{
+  position:relative;
+  flex:1;
+  min-width:220px;
+}
+.search input{
+  width:100%;
+  padding:9px 12px 9px 34px;
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  background:var(--surface);
+  font-size:13.5px;
+  color:var(--ink);
+  font-family:inherit;
+}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);color:var(--ink-faint);}
+
+.chips{display:flex;gap:6px;flex-wrap:wrap;}
+.chip{
+  border:1px solid var(--line);
+  background:var(--surface);
+  border-radius:999px;
+  padding:7px 13px;
+  font-size:12.5px;
+  color:var(--ink-soft);
+  cursor:pointer;
+  font-family:inherit;
+  white-space:nowrap;
+}
+.chip:hover{border-color:var(--ink-faint);}
+.chip.active{background:var(--ink);border-color:var(--ink);color:#fff;}
+.chip.active .fcount{background:#fff;color:var(--ink);}
+
+.filterbtn{display:flex;align-items:center;gap:6px;}
+.fcount{
+  background:var(--accent);color:#fff;font-size:10px;font-weight:700;
+  border-radius:999px;padding:1px 6px;line-height:1.4;
+}
+
+.advpanel{
+  display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;margin:-6px 0 14px;
+}
+.advfield{display:flex;flex-direction:column;gap:5px;min-width:150px;}
+.advfield label{font-size:11px;font-weight:600;color:var(--ink-soft);}
+.advfield select,.advfield input{
+  border:1px solid var(--line);border-radius:8px;padding:7px 9px;
+  font-size:13px;font-family:inherit;color:var(--ink);background:var(--surface);
+}
+.advfield select:focus,.advfield input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.clearadv{flex:none;width:auto;padding:8px 16px;font-size:12.5px;}
+
+.btn-add{
+  background:var(--accent);
+  color:#fff;
+  border:none;
+  border-radius:var(--radius);
+  padding:9px 16px;
+  font-size:13.5px;
+  font-weight:600;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-family:inherit;
+  white-space:nowrap;
+}
+.btn-add:hover{background:#0F573F;}
+
+.tablewrap{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  overflow:hidden;
+}
+.scrollx{overflow-x:auto;}
+table{border-collapse:collapse;width:100%;min-width:1560px;}
+
+thead th{
+  position:sticky;top:0;
+  background:var(--surface);
+  z-index:2;
+  border-bottom:1px solid var(--line);
+  font-weight:600;
+  font-size:11px;
+  color:var(--ink-soft);
+  text-transform:uppercase;
+  letter-spacing:.03em;
+  padding:8px 8px;
+  text-align:center;
+  white-space:nowrap;
+}
+thead tr.grp th{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--accent);
+  background:var(--accent-soft);
+  border-bottom:1px solid var(--accent-line);
+  padding:5px 6px;
+}
+thead th.domcol,thead tr.grp th.domcol{
+  position:sticky;left:0;z-index:3;
+  text-align:left;
+  background:var(--surface);
+  min-width:230px;
+}
+thead tr.grp th.domcol{background:var(--surface);border-bottom:1px solid var(--line);}
+
+tbody td{
+  border-bottom:1px solid var(--line-soft);
+  padding:9px 8px;
+  text-align:center;
+  vertical-align:middle;
+}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:#FAFBF9;}
+tbody td.domcol{
+  position:sticky;left:0;
+  background:var(--surface);
+  text-align:left;
+  min-width:230px;
+}
+tbody tr:hover td.domcol{background:#FAFBF9;}
+
+.domain{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:600;
+  font-size:13px;
+  color:var(--ink);
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.domain .new{
+  font-size:9px;
+  font-weight:700;
+  background:var(--accent);
+  color:#fff;
+  padding:1px 5px;
+  border-radius:4px;
+  font-family:'Inter',sans-serif;
+  letter-spacing:.02em;
+}
+.meta{font-size:11px;color:var(--ink-faint);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap;}
+.meta input{
+  border:none;background:transparent;font-family:inherit;font-size:11px;color:var(--ink-faint);
+  padding:1px 2px;border-radius:4px;width:auto;
+}
+.meta input:hover{background:var(--line-soft);}
+.meta input:focus{outline:none;background:var(--accent-soft);color:var(--ink);}
+.meta .note-input{min-width:70px;}
+.meta .resp-input{min-width:60px;}
+
+.cb{
+  width:22px;height:22px;
+  border:1.5px solid var(--line);
+  border-radius:6px;
+  background:var(--surface);
+  cursor:pointer;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:0;
+}
+.cb.on{background:var(--accent);border-color:var(--accent);}
+.cb.on svg{display:block;}
+.cb svg{display:none;width:13px;height:13px;stroke:#fff;stroke-width:3;}
+.cb:hover{border-color:var(--accent);}
+
+.ring{position:relative;width:34px;height:34px;margin:0 auto;}
+.ring svg{transform:rotate(-90deg);}
+.ring .bgc{stroke:var(--line-soft);}
+.ring .fgc{stroke:var(--accent);stroke-linecap:round;transition:stroke-dashoffset .2s;}
+.ring .full .fgc{stroke:var(--accent);}
+.ring-label{
+  position:absolute;top:0;left:0;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9.5px;font-weight:700;font-family:'JetBrains Mono',monospace;color:var(--ink-soft);
+}
+
+.delcol{width:34px;}
+.delbtn{
+  border:none;background:transparent;cursor:pointer;color:var(--ink-faint);
+  padding:4px;border-radius:6px;display:inline-flex;
+}
+.delbtn:hover{color:var(--danger);background:var(--danger-soft);}
+
+.empty{padding:48px 20px;text-align:center;color:var(--ink-faint);}
+.empty svg{margin-bottom:10px;opacity:.5;}
+
+.loadmore{
+  display:block;margin:16px auto 0;
+  background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:9px 22px;font-size:13px;
+  color:var(--ink);cursor:pointer;font-family:inherit;font-weight:500;
+}
+.loadmore:hover{border-color:var(--ink-faint);}
+
+.footerbar{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:11.5px;color:var(--ink-faint);flex-wrap:wrap;gap:8px;}
+
+.modal-bg{
+  position:fixed;inset:0;background:rgba(21,27,24,.42);
+  display:flex;align-items:center;justify-content:center;z-index:50;
+  padding:20px;
+}
+.modal{
+  background:var(--surface);border-radius:14px;
+  width:100%;max-width:420px;padding:22px;
+  border:1px solid var(--line);
+}
+.modal h2{
+  font-family:'Space Grotesk',sans-serif;font-size:18px;margin:0 0 3px;font-weight:700;
+}
+.modal .msub{font-size:12.5px;color:var(--ink-soft);margin:0 0 18px;}
+.field{margin-bottom:13px;}
+.field label{display:block;font-size:12px;font-weight:600;color:var(--ink-soft);margin-bottom:5px;}
+.field input{
+  width:100%;border:1px solid var(--line);border-radius:8px;padding:9px 11px;
+  font-size:13.5px;font-family:inherit;color:var(--ink);
+}
+.field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft);}
+.modal-actions{display:flex;gap:8px;margin-top:18px;}
+.mbtn{
+  flex:1;padding:10px;border-radius:8px;font-size:13.5px;font-weight:600;
+  cursor:pointer;border:1px solid var(--line);font-family:inherit;
+}
+.mbtn.primary{background:var(--accent);color:#fff;border-color:var(--accent);}
+.mbtn.primary:hover{background:#0F573F;}
+.mbtn.ghost{background:var(--surface);color:var(--ink);}
+.mbtn.ghost:hover{background:var(--line-soft);}
+.err{color:var(--danger);font-size:12px;margin-top:-6px;margin-bottom:10px;display:none;}
+
+.savebadge{
+  position:fixed;bottom:18px;right:18px;
+  background:var(--ink);color:#fff;font-size:12px;font-weight:500;
+  padding:8px 14px;border-radius:999px;
+  opacity:0;transform:translateY(6px);
+  transition:opacity .25s,transform .25s;
+  pointer-events:none;
+  display:flex;align-items:center;gap:6px;
+  z-index:60;
+}
+.savebadge.show{opacity:1;transform:translateY(0);}
+
+@media (max-width:640px){
+  .wrap{padding:18px 12px 48px;}
+  h1{font-size:21px;}
+  .stats{width:100%;}
+  .stat{flex:1;min-width:0;}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <div>
+      <p class="eyebrow">Old customer pipeline · ทีม S</p>
+      <h1>Renewal checklist</h1>
+      <p class="sub">รอบเดือน สิงหาคม 2026 — ติ๊กแต่ละขั้นตอนเมื่อดำเนินการแล้ว ระบบบันทึกให้อัตโนมัติ</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="n" id="statTotal">0</div><div class="l">โดเมนทั้งหมด</div></div>
+      <div class="stat done"><div class="n" id="statDone">0</div><div class="l">ครบ 18/18</div></div>
+      <div class="stat pending"><div class="n" id="statProgress">0</div><div class="l">กำลังดำเนินการ</div></div>
+      <div class="stat"><div class="n" id="statNotStarted">0</div><div class="l">ยังไม่เริ่ม</div></div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input type="text" id="searchInput" placeholder="ค้นหาโดเมน...">
+    </div>
+    <div class="chips" id="filterChips">
+      <button class="chip active" data-filter="all">ทั้งหมด</button>
+      <button class="chip" data-filter="done">ครบ 18/18</button>
+      <button class="chip" data-filter="progress">กำลังดำเนินการ</button>
+      <button class="chip" data-filter="notstarted">ยังไม่เริ่ม</button>
+      <button class="chip" data-filter="custom">เพิ่มเอง</button>
+    </div>
+    <button class="chip filterbtn" id="toggleAdvBtn">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+      ตัวกรอง<span class="fcount" id="advCount" style="display:none;"></span>
+    </button>
+    <button class="btn-add" id="openAddBtn">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      เพิ่มโดเมนใหม่
+    </button>
+  </div>
+
+  <div class="advpanel" id="advPanel" style="display:none;">
+    <div class="advfield">
+      <label>ผู้ดูแล</label>
+      <select id="filterResp"><option value="">ทั้งหมด</option></select>
+    </div>
+    <div class="advfield">
+      <label>ขั้นตอน</label>
+      <select id="filterStep">
+        <option value="-1">ทุกขั้นตอน</option>
+      </select>
+    </div>
+    <div class="advfield">
+      <label>สถานะขั้นตอนนั้น</label>
+      <select id="filterStepStatus">
+        <option value="incomplete">ยังไม่ทำ</option>
+        <option value="complete">ทำแล้ว</option>
+      </select>
+    </div>
+    <div class="advfield">
+      <label>สัญญาแรกตั้งแต่</label>
+      <input type="date" id="filterSoFrom">
+    </div>
+    <div class="advfield">
+      <label>ถึงวันที่</label>
+      <input type="date" id="filterSoTo">
+    </div>
+    <div class="advfield">
+      <label>มีหมายเหตุ</label>
+      <select id="filterHasNote">
+        <option value="">ทั้งหมด</option>
+        <option value="yes">มีหมายเหตุ</option>
+        <option value="no">ไม่มีหมายเหตุ</option>
+      </select>
+    </div>
+    <button class="mbtn ghost clearadv" id="clearAdvBtn">ล้างตัวกรอง</button>
+  </div>
+
+  <div class="tablewrap">
+    <div class="scrollx">
+      <table>
+        <thead>
+          <tr class="grp">
+            <th class="domcol"></th>
+            <th colspan="3">เริ่มต้น</th>
+            <th colspan="4">รอบ 3 เดือน</th>
+            <th colspan="4">รอบ 6 เดือน</th>
+            <th colspan="7">รอบ 12 เดือน</th>
+            <th></th>
+            <th></th>
+          </tr>
+          <tr>
+            <th class="domcol">โดเมน</th>
+            <th title="First Year Completed">ปีแรกครบ</th>
+            <th title="Transfer Customer">โอนย้าย</th>
+            <th title="Introduce to Customer">แนะนำทีม</th>
+            <th title="3M Monitor">มอนิเตอร์</th>
+            <th title="ต่ออายุ เดือนที่ 1">1</th>
+            <th title="ต่ออายุ เดือนที่ 2">2</th>
+            <th title="ต่ออายุ เดือนที่ 3">3</th>
+            <th title="6M Monitor">มอนิเตอร์</th>
+            <th title="ต่ออายุ เดือนที่ 4">4</th>
+            <th title="ต่ออายุ เดือนที่ 5">5</th>
+            <th title="ต่ออายุ เดือนที่ 6">6</th>
+            <th title="12M Monitor">มอนิเตอร์</th>
+            <th title="ต่ออายุ เดือนที่ 7">7</th>
+            <th title="ต่ออายุ เดือนที่ 8">8</th>
+            <th title="ต่ออายุ เดือนที่ 9">9</th>
+            <th title="ต่ออายุ เดือนที่ 10">10</th>
+            <th title="ต่ออายุ เดือนที่ 11">11</th>
+            <th title="ต่ออายุ เดือนที่ 12">12</th>
+            <th>ความคืบหน้า</th>
+            <th class="delcol"></th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+    <div class="empty" id="emptyState" style="display:none;">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <div>ไม่พบโดเมนที่ค้นหา</div>
+    </div>
+  </div>
+
+  <button class="loadmore" id="loadMoreBtn" style="display:none;">แสดงเพิ่มเติม</button>
+  <div class="footerbar">
+    <span id="showingCount"></span>
+    <span>ข้อมูลบันทึกอัตโนมัติและใช้ร่วมกันทั้งทีม</span>
+  </div>
+
+</div>
+
+<div class="modal-bg" id="modalBg" style="display:none;">
+  <div class="modal">
+    <h2>เพิ่มโดเมนใหม่</h2>
+    <p class="msub">เพิ่มลูกค้าใหม่เข้าสู่ checklist ติดตาม</p>
+    <div class="field">
+      <label>ชื่อโดเมน *</label>
+      <input type="text" id="newDomain" placeholder="เช่น mycompany2026">
+    </div>
+    <div class="err" id="domainErr">มีโดเมนนี้อยู่แล้ว หรือยังไม่ได้กรอกชื่อ</div>
+    <div class="field">
+      <label>วันที่เริ่มสัญญาแรก (SO)</label>
+      <input type="date" id="newSo">
+    </div>
+    <div class="field">
+      <label>ผู้รับผิดชอบ</label>
+      <input type="text" id="newResp" list="respDatalist" placeholder="เช่น cs-เอิงเอย">
+    </div>
+    <div class="field">
+      <label>หมายเหตุ</label>
+      <input type="text" id="newNote" placeholder="ไม่บังคับ">
+    </div>
+    <div class="modal-actions">
+      <button class="mbtn ghost" id="cancelAddBtn">ยกเลิก</button>
+      <button class="mbtn primary" id="confirmAddBtn">เพิ่มโดเมน</button>
+    </div>
+  </div>
+</div>
+
+<div class="savebadge" id="saveBadge">
+  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  บันทึกแล้ว
+</div>
+<datalist id="respDatalist"></datalist>
+
+<script>
+const STEP_COUNT = 18;
+const STEP_LABELS = [
+  "ปีแรกครบ (First Year Completed)",
+  "โอนย้าย (Transfer Customer)",
+  "แนะนำทีม (Introduce to Customer)",
+  "มอนิเตอร์ 3 เดือน",
+  "ต่ออายุ เดือนที่ 1",
+  "ต่ออายุ เดือนที่ 2",
+  "ต่ออายุ เดือนที่ 3",
+  "มอนิเตอร์ 6 เดือน",
+  "ต่ออายุ เดือนที่ 4",
+  "ต่ออายุ เดือนที่ 5",
+  "ต่ออายุ เดือนที่ 6",
+  "มอนิเตอร์ 12 เดือน",
+  "ต่ออายุ เดือนที่ 7",
+  "ต่ออายุ เดือนที่ 8",
+  "ต่ออายุ เดือนที่ 9",
+  "ต่ออายุ เดือนที่ 10",
+  "ต่ออายุ เดือนที่ 11",
+  "ต่ออายุ เดือนที่ 12"
+];
+
+const BASE_DOMAINS = [["greenhomepestcontrol","2025-07-01","1 ปี 1 เดือน","",15],["kurt01","2025-07-19","1 ปี 0 เดือน","",15],["landforloanhr","2025-07-30","1 ปี 0 เดือน","",15],["samuielephanthome","2025-07-21","1 ปี 0 เดือน","",15],["msh","2025-07-31","1 ปี 0 เดือน","",15],["ktrailwayengineering","2025-07-31","1 ปี 0 เดือน","",15],["sl","2024-01-14","2 ปี 6 เดือน","",0],["dentium","2025-01-15","1 ปี 6 เดือน","",260080],["martensite","2024-01-22","2 ปี 6 เดือน","",0],["epicaimarketing","2024-02-19","2 ปี 5 เดือน","",0],["nbp","2025-10-08","0 ปี 10 เดือน","",0],["bfour","2025-09-26","0 ปี 10 เดือน","",0],["aiman","2025-10-05","0 ปี 10 เดือน","",0],["thedailypal","2025-10-02","0 ปี 10 เดือน","",0],["lekauto","2025-09-20","0 ปี 10 เดือน","",0],["jindingxuan","2025-09-25","0 ปี 10 เดือน","",0],["narmwonz69","2025-10-01","0 ปี 10 เดือน","",0],["secant2025","2025-09-23","0 ปี 10 เดือน","",0],["jabpatumvadee","2025-10-01","0 ปี 10 เดือน","",0],["tarniyar","2025-10-01","0 ปี 10 เดือน","",0],["saptrakanta","2025-10-03","0 ปี 10 เดือน","",0],["smcosmic","2025-10-01","0 ปี 10 เดือน","",0],["mysportdesign","2025-09-02","0 ปี 11 เดือน","",0],["naiyanun","2025-10-01","0 ปี 10 เดือน","",0],["panchasapminburi","2025-08-29","0 ปี 11 เดือน","",0],["cloud9aesthetics","2025-09-20","0 ปี 10 เดือน","",0],["easternpro","2025-09-20","0 ปี 10 เดือน","",0],["urbanway","2025-08-23","0 ปี 11 เดือน","",0],["hadleythailand","2025-09-01","0 ปี 11 เดือน","",0],["onelife","2025-09-01","0 ปี 11 เดือน","",0],["tranguc","2025-09-20","0 ปี 10 เดือน","",0],["lifengofficialth","2025-10-01","0 ปี 10 เดือน","",0],["hashtag","2025-09-01","0 ปี 11 เดือน","",0],["jambonautoparts","2025-08-22","0 ปี 11 เดือน","",0],["charlenger1978","2025-09-01","0 ปี 11 เดือน","",0],["talaadthai","2025-09-13","0 ปี 10 เดือน","",0],["tummai","2025-09-01","0 ปี 11 เดือน","",0],["myspine","2025-09-01","0 ปี 11 เดือน","",0],["energygreenplus-hr","2025-09-06","0 ปี 11 เดือน","",0],["toysforkinder","2025-08-01","1 ปี 0 เดือน","",260080],["phetchomphuseastore","2025-08-05","1 ปี 0 เดือน","",260080],["petchchomphupetroleum","2025-08-05","1 ปี 0 เดือน","",260080],["tbs","2025-08-14","0 ปี 11 เดือน","",0],["tchindustries","2025-08-08","1 ปี 0 เดือน","",0],["sunriseenergy","2025-09-01","0 ปี 11 เดือน","",0],["mrb","2025-08-04","1 ปี 0 เดือน","",0],["agall","2025-10-01","0 ปี 10 เดือน","",0],["hrjaparathailand","2025-08-01","1 ปี 0 เดือน","",0],["raveewan","2025-09-01","0 ปี 11 เดือน","",0],["hrdoublepine","2025-10-01","0 ปี 10 เดือน","",0],["marketing31","2025-09-01","0 ปี 11 เดือน","",0],["rtautoparts","2025-09-01","0 ปี 11 เดือน","",0],["medeesuper","2025-09-01","0 ปี 11 เดือน","",0],["pattayakart","2025-07-03","1 ปี 1 เดือน","",260080],["kamongroup","2025-09-01","0 ปี 11 เดือน","",0],["boatasa111","2025-07-19","1 ปี 0 เดือน","",0],["naekisushi","2025-08-05","1 ปี 0 เดือน","",260080],["memogrouppartner","2025-08-27","0 ปี 11 เดือน","",0],["vorapornsonsom","2025-07-27","1 ปี 0 เดือน","",0],["rungsangconcrete","2025-07-16","1 ปี 0 เดือน","",260080],["jecorporation","2025-08-01","1 ปี 0 เดือน","",0],["pipoffice1001","2025-08-01","1 ปี 0 เดือน","",260080],["sww2566","2025-08-01","1 ปี 0 เดือน","",260080],["mindpixels","2025-07-07","1 ปี 1 เดือน","",260080],["saowanit","2025-07-08","1 ปี 1 เดือน","",260080],["eisgroup","2025-07-15","1 ปี 0 เดือน","",260080],["chunrestaurant","2025-07-25","1 ปี 0 เดือน","",260080],["hengrestaurant","2025-07-06","1 ปี 1 เดือน","",260080],["menghuad","2025-06-27","1 ปี 1 เดือน","",260080],["rainbowagro","2025-06-27","1 ปี 1 เดือน","",260080],["raphatcosmetic","2025-06-26","1 ปี 1 เดือน","",260080],["potaekuawan","2025-06-21","1 ปี 1 เดือน","",260080],["jkridsanaa","2025-06-19","1 ปี 1 เดือน","",260080],["prudentbuilder","2025-06-19","1 ปี 1 เดือน","",260080],["mptrading","2025-07-16","1 ปี 0 เดือน","",260080],["pumengineering","2025-07-27","1 ปี 0 เดือน","",260080],["vastnessgroup","2025-06-21","1 ปี 1 เดือน","",260080],["hr53","2025-07-16","1 ปี 0 เดือน","",0],["bkx","2025-06-17","1 ปี 1 เดือน","",0],["cheewinisuzuchumphae","2025-07-20","1 ปี 0 เดือน","",0],["kaewbooth","2025-09-25","0 ปี 10 เดือน","",260080],["kaownaelectric","2025-06-23","1 ปี 1 เดือน","",260080],["shoryu","2025-06-14","1 ปี 1 เดือน","",260080],["actertechnology","2025-06-26","1 ปี 1 เดือน","",260080],["gap","2025-06-05","1 ปี 2 เดือน","",260080],["thecolumn","2025-05-29","1 ปี 2 เดือน","",260080],["jarayratkavatsdu","2025-05-29","1 ปี 2 เดือน","",260080],["intradin","2025-07-08","1 ปี 1 เดือน","",260080],["jindagarden","2025-05-24","1 ปี 2 เดือน","",260080],["twentyayutthaya","2025-06-16","1 ปี 1 เดือน","",260080],["arisclinic","2025-06-26","1 ปี 1 เดือน","",260080],["aslmc2025","2025-09-07","0 ปี 11 เดือน","",0],["charactersstudio","2025-06-21","1 ปี 1 เดือน","",0],["yawamonpharma","2025-05-28","1 ปี 2 เดือน","",260080],["suphanneembp","2025-05-17","1 ปี 2 เดือน","",260080],["grandmillennium","2025-07-17","1 ปี 0 เดือน","",0],["navait","2025-05-16","1 ปี 2 เดือน","",260080],["thetascatcher","2025-05-18","1 ปี 2 เดือน","",260080],["itmoney","2025-05-28","1 ปี 2 เดือน","",260080],["sateanneolution","2025-05-21","1 ปี 2 เดือน","",260080],["yologroup","2025-05-01","1 ปี 3 เดือน","",260080],["moonfarms","2025-05-09","1 ปี 3 เดือน","",260080],["beautyworld","2025-05-21","1 ปี 2 เดือน","",260080],["befitforlife","2025-06-09","1 ปี 2 เดือน","",260080],["fourpointzero","2025-05-01","1 ปี 3 เดือน","",260080],["zetaversemd","2025-04-08","1 ปี 4 เดือน","",260080],["kaewboutique","2025-05-07","1 ปี 3 เดือน","",260080],["josehrthailand","2025-04-04","1 ปี 4 เดือน","",0],["mober","2025-05-23","1 ปี 2 เดือน","",260080],["tuesdayhouse","2025-05-01","1 ปี 3 เดือน","",260080],["spatisserie","2025-04-28","1 ปี 3 เดือน","",0],["ufin","2025-05-01","1 ปี 3 เดือน","",260080],["mcagro","2025-08-01","1 ปี 0 เดือน","",0],["hr38","2025-04-26","1 ปี 3 เดือน","",260080],["apvs","2025-04-09","1 ปี 4 เดือน","",260080],["lanosth","2025-04-07","1 ปี 4 เดือน","",260080],["getbuilder","2025-05-01","1 ปี 3 เดือน","",0],["arunamc","2025-04-18","1 ปี 3 เดือน","",260080],["woralakpor789","","126 ปี 7 เดือน","",0],["thecyanatpatong","2025-04-01","1 ปี 4 เดือน","",260080],["nontawatnuch","2025-05-05","1 ปี 3 เดือน","",260080],["nksleepcare","2025-05-01","1 ปี 3 เดือน","",260080],["bellugg","2025-03-25","1 ปี 4 เดือน","",0],["bcv","2025-04-01","1 ปี 4 เดือน","",260080],["ppsi","2025-03-10","1 ปี 5 เดือน","",260080],["10mt","2025-05-01","1 ปี 3 เดือน","",260080],["dcg","2025-04-01","1 ปี 4 เดือน","",260080],["firetech","2025-05-01","1 ปี 3 เดือน","",260080],["thongdeeice2025","2025-10-01","0 ปี 10 เดือน","",0],["masspart","2025-03-31","1 ปี 4 เดือน","",260080],["thaiproduct","2025-03-10","1 ปี 5 เดือน","",260080],["cruzyshoe","2025-03-08","1 ปี 5 เดือน","",260080],["aunjaidental","2025-03-11","1 ปี 4 เดือน","",0],["spp","2025-03-10","1 ปี 5 เดือน","",260080],["panvadesignandbuild","2025-04-01","1 ปี 4 เดือน","",260080],["autthaphanjkg","2025-08-01","1 ปี 0 เดือน","",0],["rawaprueksa","2025-05-01","1 ปี 3 เดือน","",0],["pantractorhr","2025-03-01","1 ปี 5 เดือน","",260080],["nvnevara","2025-03-07","1 ปี 5 เดือน","",260080],["ndbdcoltd","2025-03-01","1 ปี 5 เดือน","",260080],["citysolution","2025-03-11","1 ปี 4 เดือน","",260080],["penterprise","2025-09-01","0 ปี 11 เดือน","",0],["laromegroup","2025-04-01","1 ปี 4 เดือน","",260080],["allsmiles","2025-03-01","1 ปี 5 เดือน","",0],["hengjaroen","2025-04-01","1 ปี 4 เดือน","",260080],["info7","2025-03-03","1 ปี 5 เดือน","",260080],["nss","2025-03-04","1 ปี 5 เดือน","",260080],["bl729","2025-05-21","1 ปี 2 เดือน","",0],["tangtoh","2025-03-01","1 ปี 5 เดือน","",260080],["pattiya","2025-02-21","1 ปี 5 เดือน","",260080],["maleesuper","2025-02-21","1 ปี 5 เดือน","",260080],["maemalaitor","2025-02-23","1 ปี 5 เดือน","",0],["tjaruratmongkol","2025-03-01","1 ปี 5 เดือน","",260080],["osseolabs","2025-01-28","1 ปี 6 เดือน","",260080],["tgbkk","2025-03-01","1 ปี 5 เดือน","",260080],["connextar","2025-04-01","1 ปี 4 เดือน","",260080],["kspn","2025-03-01","1 ปี 5 เดือน","",260080],["benyamedical","2025-09-01","0 ปี 11 เดือน","",0],["mccsteel","2025-03-01","1 ปี 5 เดือน","",260080],["siamdelight","2025-02-26","1 ปี 5 เดือน","",260080],["boonhai","2025-09-11","0 ปี 10 เดือน","",0],["peco","2025-01-13","1 ปี 6 เดือน","",260080],["ibclng","2025-04-03","1 ปี 4 เดือน","",260080],["ponix","2025-02-07","1 ปี 6 เดือน","",260080],["trongchaip","2025-01-10","1 ปี 7 เดือน","",260080],["bizarre","2026-02-28","0 ปี 5 เดือน","",260080],["okdelevator","2025-02-06","1 ปี 6 เดือน","",260080],["pt000preeya","2025-02-04","1 ปี 6 เดือน","",260080],["khornwirinch","2025-03-01","1 ปี 5 เดือน","",260080],["chuuchop1","2025-02-19","1 ปี 5 เดือน","",0],["tawan2006","2025-01-28","1 ปี 6 เดือน","",260080],["goldenocean","2025-02-27","1 ปี 5 เดือน","",260080],["vontier","2025-02-15","1 ปี 5 เดือน","",260080],["kwongkei","2025-01-23","1 ปี 6 เดือน","",260080],["azzurro","2025-01-23","1 ปี 6 เดือน","",260080],["ecoforce","2025-01-19","1 ปี 6 เดือน","",260080],["lionhouse","2025-02-01","1 ปี 6 เดือน","",260080],["qlabel","2025-01-19","1 ปี 6 เดือน","",260080],["zipevent","2025-02-01","1 ปี 6 เดือน","",260080],["chemicalexpress","2025-01-17","1 ปี 6 เดือน","",260080],["atsiamsight","2025-06-07","1 ปี 2 เดือน","",260080],["amity","2025-02-01","1 ปี 6 เดือน","",260080],["ucityavenue","2025-02-28","1 ปี 5 เดือน","",260080],["azsunrise","2025-01-21","1 ปี 6 เดือน","",260080],["jppoweroil","2025-01-09","1 ปี 7 เดือน","",260080],["benton9","2025-01-06","1 ปี 7 เดือน","",260080],["fffe","2025-02-01","1 ปี 6 เดือน","",260080],["daiseievery24","2025-07-21","1 ปี 0 เดือน","",0],["hrcocowalk","2025-03-13","1 ปี 4 เดือน","",260080],["wat","2025-01-27","1 ปี 6 เดือน","",260080],["ponchaisolarcell","2025-01-25","1 ปี 6 เดือน","",260080],["office1","2025-01-03","1 ปี 7 เดือน","",260080],["Hunsa","2025-02-01","1 ปี 6 เดือน","",260080],["pinpung","2025-01-09","1 ปี 7 เดือน","",260080],["acctginzy","2024-12-29","1 ปี 7 เดือน","",260080],["account3","2024-12-28","1 ปี 7 เดือน","",260080],["greenhiproduct","2025-01-01","1 ปี 7 เดือน","",260080],["dadcreative","2025-03-21","1 ปี 4 เดือน","",260080],["mixcon","2025-01-13","1 ปี 6 เดือน","",260080],["oldschoolbrownies","2025-01-07","1 ปี 7 เดือน","",260080],["fairmanpower","2025-02-01","1 ปี 6 เดือน","",260080],["yvis","2025-01-01","1 ปี 7 เดือน","",260080],["khongkiat","2024-12-13","1 ปี 7 เดือน","",0],["nationplus","2024-12-14","1 ปี 7 เดือน","",0],["rukxrayong","2025-02-17","1 ปี 5 เดือน","",260080],["moshioptic","2024-12-07","1 ปี 8 เดือน","",260080],["akarawinpoj","2025-04-01","1 ปี 4 เดือน","",260080],["egaconnection","2025-02-18","1 ปี 5 เดือน","",260080],["epccorps","2024-12-22","1 ปี 7 เดือน","",260080],["wdsb","2025-01-06","1 ปี 7 เดือน","",0],["wokeuptown","2024-11-29","1 ปี 8 เดือน","",0],["thepathsiam","2025-05-01","1 ปี 3 เดือน","",260080],["eszada9","2024-11-28","1 ปี 8 เดือน","",260080],["pyktoolanddie","2024-12-05","1 ปี 8 เดือน","",260080],["cosdent","2024-12-06","1 ปี 8 เดือน","",260080],["andamanisland","2024-12-01","1 ปี 8 เดือน","",260080],["lpbheritagesole","2024-11-28","1 ปี 8 เดือน","",260080],["pakasia","2024-11-12","1 ปี 8 เดือน","",260080],["mollyallyicecream","2024-11-24","1 ปี 8 เดือน","",260080],["lamayagroup","2024-12-01","1 ปี 8 เดือน","",260080],["nawaebisu","2024-12-29","1 ปี 7 เดือน","",260080],["doracookies","2025-02-01","1 ปี 6 เดือน","",260080],["xuantong2566","2024-11-17","1 ปี 8 เดือน","",260080],["osg","2024-12-01","1 ปี 8 เดือน","",260080],["lumacare","2025-01-02","1 ปี 7 เดือน","",260080],["horganice","2025-02-10","1 ปี 6 เดือน","",260080],["silkentex","2024-12-12","1 ปี 7 เดือน","",260080],["menam","2024-12-01","1 ปี 8 เดือน","",260080],["tongkohforever","2024-11-01","1 ปี 9 เดือน","",260080],["theinfinitydata","2024-11-01","1 ปี 9 เดือน","",260080],["jinhuamaka","2024-11-01","1 ปี 9 เดือน","",260080],["yuppa","2025-08-15","0 ปี 11 เดือน","",0],["ampornfood","2025-01-31","1 ปี 6 เดือน","",260080],["kumastore168","2024-10-24","1 ปี 9 เดือน","",260080],["kawna","2024-12-01","1 ปี 8 เดือน","",260080],["sensesigntest","2024-10-24","1 ปี 9 เดือน","",0],["msipromoter","2024-11-15","1 ปี 8 เดือน","",260080],["initialengineering","2024-11-01","1 ปี 9 เดือน","",260080],["worldpharmasolution","2024-10-26","1 ปี 9 เดือน","",260080],["tlcp","2024-10-05","1 ปี 10 เดือน","",260080],["pke","2024-11-01","1 ปี 9 เดือน","",260080],["srwc","2024-10-09","1 ปี 10 เดือน","",260080],["nextpt","2024-09-30","1 ปี 10 เดือน","",260080],["blackbean","2024-09-29","1 ปี 10 เดือน","",260080],["peoplews","2024-12-01","1 ปี 8 เดือน","",0],["kdc","2024-10-01","1 ปี 10 เดือน","",260080],["jara","2024-09-12","1 ปี 10 เดือน","",260080],["gianthob","2025-01-01","1 ปี 7 เดือน","",260080],["hrevent9","2024-10-01","1 ปี 10 เดือน","",260080],["beemarryantdesign","2024-09-13","1 ปี 10 เดือน","",260080],["pts","2024-09-16","1 ปี 10 เดือน","",260080],["buymed","2024-09-06","1 ปี 11 เดือน","",0],["pa","2024-10-01","1 ปี 10 เดือน","",260080],["studiounknown","2024-12-10","1 ปี 8 เดือน","",260080],["sapakafe0001","2024-09-03","1 ปี 11 เดือน","",260080],["picoalive","2024-09-22","1 ปี 10 เดือน","",260080],["navasorn","2024-12-19","1 ปี 7 เดือน","",260080],["ssiri","2024-08-28","1 ปี 11 เดือน","",260080],["ads","2024-09-13","1 ปี 10 เดือน","",260080],["mb","2024-08-22","1 ปี 11 เดือน","",260080],["nopphakaogoldshop","2024-08-22","1 ปี 11 เดือน","",260080],["jirawat","2026-02-28","0 ปี 5 เดือน","",260080],["phutthabuchastation","2024-08-25","1 ปี 11 เดือน","",260080],["irealjade","2024-08-17","1 ปี 11 เดือน","",260080],["chingugrillhouse","2024-08-01","2 ปี 0 เดือน","",260080],["hrboatlagoonyachting","2024-08-04","2 ปี 0 เดือน","",260080],["rpy","2024-11-01","1 ปี 9 เดือน","",260080],["kdgroup","2024-08-03","2 ปี 0 เดือน","",260080],["tics","2024-08-06","2 ปี 0 เดือน","",260080],["beyondthevines","2024-10-24","1 ปี 9 เดือน","",260080],["serviso","2024-08-15","1 ปี 11 เดือน","",260080],["treeland571","2024-07-27","2 ปี 0 เดือน","",260080],["twm","2025-02-06","1 ปี 6 เดือน","",260080],["motoaddictgroup","2024-08-01","2 ปี 0 เดือน","",0],["prejapan","2024-07-19","2 ปี 0 เดือน","",260080],["hrdepartment","2024-08-01","2 ปี 0 เดือน","",260080],["wanchamroen","2024-07-17","2 ปี 0 เดือน","",260080],["jsgolf","2024-07-05","2 ปี 1 เดือน","",260080],["bbn","2024-07-05","2 ปี 1 เดือน","",260080],["maeluan","2024-07-24","2 ปี 0 เดือน","",260080],["ttmaluminum78","2024-07-12","2 ปี 0 เดือน","",260080],["ishida","2024-09-26","1 ปี 10 เดือน","",0],["neochild","2024-07-04","2 ปี 1 เดือน","",260080],["abrasivenow","2024-06-29","2 ปี 1 เดือน","",0],["intouchpharma","2024-07-03","2 ปี 1 เดือน","",260080],["hyada6208","2024-06-27","2 ปี 1 เดือน","",0],["hexogonth","2024-07-01","2 ปี 1 เดือน","",260080],["tcl14","2024-07-01","2 ปี 1 เดือน","",260080],["tlux","2024-06-27","2 ปี 1 เดือน","",0],["winwinhitech","2024-06-28","2 ปี 1 เดือน","",0],["vvp","2024-07-01","2 ปี 1 เดือน","",260080],["tanitafabrication","2025-02-01","1 ปี 6 เดือน","",260080],["trangst","2024-06-20","2 ปี 1 เดือน","",0],["greenhill","2024-07-01","2 ปี 1 เดือน","",260080],["thanakul","2024-07-03","2 ปี 1 เดือน","",260080],["mastergroup","2024-06-10","2 ปี 2 เดือน","",0],["lantamiami","2024-10-02","1 ปี 10 เดือน","",260080],["partrichprecision","2024-06-21","2 ปี 1 เดือน","",0],["dpkflower","2024-06-14","2 ปี 1 เดือน","",0],["prdbbl","2024-05-29","2 ปี 2 เดือน","",0],["initialestate","2025-08-01","1 ปี 0 เดือน","",0],["sirinhotel","2024-06-09","2 ปี 2 เดือน","",0],["doehler","2024-07-01","2 ปี 1 เดือน","",0],["yindeegold","2024-05-31","2 ปี 2 เดือน","",0],["chokwatsana","2024-05-18","2 ปี 2 เดือน","",0],["ingfa641101","2024-05-19","2 ปี 2 เดือน","",0],["michikoclinic","2024-05-26","2 ปี 2 เดือน","",0],["jumlong","2024-06-15","2 ปี 1 เดือน","",0],["chomarun","2024-07-19","2 ปี 0 เดือน","",0],["roof9","2024-05-02","2 ปี 3 เดือน","",0],["wesignlab","2024-05-02","2 ปี 3 เดือน","",0],["upick1","2024-05-01","2 ปี 3 เดือน","",0],["neomgroup","2024-06-01","2 ปี 2 เดือน","",0],["msb","2024-05-01","2 ปี 3 เดือน","",0],["vievillarealestate","2024-06-16","2 ปี 1 เดือน","",0],["hugekof","2024-07-01","2 ปี 1 เดือน","",0],["mastergolf","2024-04-26","2 ปี 3 เดือน","",0],["baantienhom","2024-08-01","2 ปี 0 เดือน","",260080],["amgroups","2024-04-14","2 ปี 3 เดือน","",0],["2nk","2024-06-01","2 ปี 2 เดือน","",0],["gdk","2024-04-23","2 ปี 3 เดือน","",0],["knnitcake","2024-05-30","2 ปี 2 เดือน","",0],["nskhr","2024-04-25","2 ปี 3 เดือน","",0],["prawitautoparts","2024-04-13","2 ปี 3 เดือน","",0],["suprungruangphuket","2024-03-30","2 ปี 4 เดือน","",0],["ksb789","2024-04-26","2 ปี 3 เดือน","",0],["takocleantech","2024-04-01","2 ปี 4 เดือน","150 คน",0],["flavorsorigin","2025-06-01","1 ปี 2 เดือน","",260080],["bigya","2024-04-01","2 ปี 4 เดือน","",0],["puurrplus","2024-05-01","2 ปี 3 เดือน","",0],["mgcyp","2024-04-01","2 ปี 4 เดือน","",0],["smartscience","2024-03-31","2 ปี 4 เดือน","",0],["bewise","2024-03-22","2 ปี 4 เดือน","",0],["hyv123","2024-03-29","2 ปี 4 เดือน","",0],["tilok","2024-03-19","2 ปี 4 เดือน","",0],["triplekmaker","2024-03-18","2 ปี 4 เดือน","",0],["hrchuchaigroup","2024-07-13","2 ปี 0 เดือน","",0],["acchalfmoonxsunset","2024-03-26","2 ปี 4 เดือน","",0],["yingyaigroup","2024-03-15","2 ปี 4 เดือน","",0],["waruntigervanij4089","2024-04-25","2 ปี 3 เดือน","",0],["navarang","2025-02-12","1 ปี 5 เดือน","",260080],["vdesignclinic","2024-03-31","2 ปี 4 เดือน","",0],["inlay66","2024-04-01","2 ปี 4 เดือน","",0],["hrsg","2024-04-01","2 ปี 4 เดือน","",0],["feedback180","2024-04-05","2 ปี 4 เดือน","",0],["sirilert","2024-03-05","2 ปี 5 เดือน","",0],["nphfood","2024-03-29","2 ปี 4 เดือน","",0],["allgan","2024-03-06","2 ปี 5 เดือน","",0],["silicahillaccount","2024-03-29","2 ปี 4 เดือน","",0],["hrmpk","2024-03-06","2 ปี 5 เดือน","",0],["siravithr","2024-06-28","2 ปี 1 เดือน","",0],["novacap","2024-02-23","2 ปี 5 เดือน","",0],["makinoth","2024-05-07","2 ปี 3 เดือน","",0],["kkanimalhospital","2025-02-15","1 ปี 5 เดือน","",260080],["hrwowie","2024-06-01","2 ปี 2 เดือน","",0],["epicaimarketing","2024-02-19","2 ปี 5 เดือน","",0],["alicecafe","2024-02-17","2 ปี 5 เดือน","",0],["srivilai","2024-02-17","2 ปี 5 เดือน","",0],["mdc","2024-04-18","2 ปี 3 เดือน","",0],["ppp","2024-02-26","2 ปี 5 เดือน","",0],["izecoffee","2024-02-19","2 ปี 5 เดือน","",0],["firstsmiledental","2024-02-18","2 ปี 5 เดือน","",0],["m2","2024-02-10","2 ปี 6 เดือน","",0],["kubotasing","2024-02-09","2 ปี 6 เดือน","",0],["oxygeneration333","2024-04-01","2 ปี 4 เดือน","",0],["mtell","2024-05-09","2 ปี 3 เดือน","Expired",0],["sctsquare","2024-02-08","2 ปี 6 เดือน","",0],["waternetplc","2024-02-17","2 ปี 5 เดือน","",0],["sarikantang","2024-04-19","2 ปี 3 เดือน","",0],["at043779145","2024-08-20","1 ปี 11 เดือน","",260080],["turnon","2024-04-01","2 ปี 4 เดือน","",0],["sun","2024-03-08","2 ปี 5 เดือน","",0],["martensite","2024-01-22","2 ปี 6 เดือน","",0],["thaihuaautoparts","2024-01-21","2 ปี 6 เดือน","",0],["siameye59","2024-02-13","2 ปี 5 เดือน","",0],["hungryhub12","2024-01-20","2 ปี 6 เดือน","",0],["benjarom","2024-01-12","2 ปี 6 เดือน","Expired",0],["asiaglobal","2024-07-30","2 ปี 0 เดือน","",0],["theswan","2024-01-10","2 ปี 7 เดือน","",0],["animatejma","2024-01-15","2 ปี 6 เดือน","",0],["sl","2024-01-14","2 ปี 6 เดือน","",0],["sunsetcoffeeroasters","2024-01-13","2 ปี 6 เดือน","",0],["ep1","2024-01-01","2 ปี 7 เดือน","",0],["aonacrylic","2024-02-02","2 ปี 6 เดือน","",0],["dentium","2024-01-16","2 ปี 6 เดือน","",0],["asiabiogasth","2024-02-01","2 ปี 6 เดือน","",0],["vetmu2559","2024-01-04","2 ปี 7 เดือน","",0],["csacc","2024-01-01","2 ปี 7 เดือน","",0],["smeassembly","2025-06-06","1 ปี 2 เดือน","",260080],["roinatinterfood","2023-12-17","2 ปี 7 เดือน","",0],["ook2019","2024-01-01","2 ปี 7 เดือน","",0],["annalise","2024-06-18","2 ปี 1 เดือน","",0],["vsk","2025-01-20","1 ปี 6 เดือน","",260080],["becon","2023-12-08","2 ปี 8 เดือน","",0],["joyprint","2024-01-01","2 ปี 7 เดือน","",0],["leprefgroup","2023-12-23","2 ปี 7 เดือน","",0],["noblemono2015","2024-01-01","2 ปี 7 เดือน","",0],["badwolf","2024-03-01","2 ปี 5 เดือน","",0],["corner43","2023-12-16","2 ปี 7 เดือน","",0],["ateera","2023-12-01","2 ปี 8 เดือน","",0],["sabuygarment","2023-12-01","2 ปี 8 เดือน","",0],["siamdermapro","2023-11-27","2 ปี 8 เดือน","",0],["cvtcargo","2023-11-27","2 ปี 8 เดือน","",0],["hrnp","2023-11-26","2 ปี 8 เดือน","",0],["hft2016","2023-11-26","2 ปี 8 เดือน","",0],["onemedicalclinic","2023-11-26","2 ปี 8 เดือน","",0],["mahapornnakorn","2023-12-13","2 ปี 7 เดือน","",0],["toothbox","2023-11-18","2 ปี 8 เดือน","",0],["ugl","2023-12-12","2 ปี 7 เดือน","",0],["pandgoptimal","2023-12-15","2 ปี 7 เดือน","",0],["isuzunkp","2024-01-01","2 ปี 7 เดือน","",0],["sasimar","2023-12-01","2 ปี 8 เดือน","",0],["daytime","2024-01-09","2 ปี 7 เดือน","",0],["tarawanintergroup","2023-12-01","2 ปี 8 เดือน","",0],["wtlcompany","2023-12-14","2 ปี 7 เดือน","",0],["sakongroup","2023-10-29","2 ปี 9 เดือน","",0],["chanisaclinic","2023-11-04","2 ปี 9 เดือน","",0],["hrprovabkk","2023-12-19","2 ปี 7 เดือน","",0],["pawdyhr","2023-11-13","2 ปี 8 เดือน","",0],["awesomedough","2023-10-20","2 ปี 9 เดือน","",0],["cenergy","2023-10-25","2 ปี 9 เดือน","",0],["hrdemuk23","2023-11-01","2 ปี 9 เดือน","",0],["birdexpress","2023-11-01","2 ปี 9 เดือน","",0],["sunagricrop","2025-05-27","1 ปี 2 เดือน","",260080],["drnamwanclinic","2025-06-19","1 ปี 1 เดือน","",260080],["sataponcm","2023-10-16","2 ปี 9 เดือน","",0],["fareasthr","2023-12-17","2 ปี 7 เดือน","",0],["ipg418","2023-10-21","2 ปี 9 เดือน","",0],["rac","2023-10-08","2 ปี 10 เดือน","",0],["sttrailer","2023-10-25","2 ปี 9 เดือน","",0],["broadcastdepot","2025-10-02","0 ปี 10 เดือน","",260080],["skynetestates","2024-12-26","1 ปี 7 เดือน","",260080],["kojiro","2023-10-01","2 ปี 10 เดือน","",0],["darin2019","2024-01-01","2 ปี 7 เดือน","",0],["horibathailand","2023-10-17","2 ปี 9 เดือน","",0],["bk2020","2025-02-01","1 ปี 6 เดือน","",260080],["ojung","2023-09-24","2 ปี 10 เดือน","",0],["thd","2023-10-01","2 ปี 10 เดือน","",0],["mds","2023-10-01","2 ปี 10 เดือน","",0],["hakostore","2024-01-09","2 ปี 7 เดือน","",0],["pvdhr","2023-09-02","2 ปี 11 เดือน","",0],["thanaseth","2023-08-31","2 ปี 11 เดือน","",0],["roddee2021","2025-02-01","1 ปี 6 เดือน","",260080],["cmedhuman","2023-09-20","2 ปี 10 เดือน","",0],["lacolgroup","2023-09-14","2 ปี 10 เดือน","",0],["awaycoffee","2024-06-01","2 ปี 2 เดือน","",0],["khaothonghill","2023-09-09","2 ปี 11 เดือน","",0],["tosub","2023-08-20","2 ปี 11 เดือน","",0],["sjprint","2024-12-08","1 ปี 8 เดือน","",260080],["toptier","2023-08-18","2 ปี 11 เดือน","",0],["drseenclinichr","2023-08-17","2 ปี 11 เดือน","",0],["doubleluck","2023-08-08","3 ปี 0 เดือน","",0],["hairsmith","2023-08-06","3 ปี 0 เดือน","",0],["tattof","2023-08-04","3 ปี 0 เดือน","",260080],["spluspro888","2023-08-04","3 ปี 0 เดือน","",260080],["suptarshabu","2023-07-30","3 ปี 0 เดือน","",260080],["bsthai","2023-08-09","3 ปี 0 เดือน","",0],["ulka","2023-07-28","3 ปี 0 เดือน","",260080],["itakthailand","2023-07-27","3 ปี 0 เดือน","",260080],["edenproperty","2023-07-27","3 ปี 0 เดือน","",260080],["mediprimeclinic","2023-07-26","3 ปี 0 เดือน","",260080],["t9engineering","2023-08-01","3 ปี 0 เดือน","",260080],["prueksa","2023-07-15","3 ปี 0 เดือน","",260080],["klandth","2023-07-14","3 ปี 0 เดือน","",260080],["scngroup","2023-07-08","3 ปี 1 เดือน","",260080],["fancyfactory","2023-07-24","3 ปี 0 เดือน","",260080],["tage","2024-11-01","1 ปี 9 เดือน","",260080],["bigben","2023-07-02","3 ปี 1 เดือน","",260080],["thespicyhouseth","2024-02-08","2 ปี 6 เดือน","",0],["leader","2023-07-01","3 ปี 1 เดือน","",0],["richkeycompany","2023-07-01","3 ปี 1 เดือน","",0],["kklpg","2023-07-01","3 ปี 1 เดือน","",0],["gdr","2023-07-01","3 ปี 1 เดือน","",0],["entrustproperty","2023-06-27","3 ปี 1 เดือน","",0],["smgroupgarment999","2023-07-04","3 ปี 1 เดือน","",0],["miraith","2023-07-22","3 ปี 0 เดือน","",0],["mgpkn","2023-06-24","3 ปี 1 เดือน","",0],["wayaccoun","2023-07-01","3 ปี 1 เดือน","",0],["dsc","2023-10-01","2 ปี 10 เดือน","",0],["easyprint","2023-05-29","3 ปี 2 เดือน","",0],["siri2015","2023-08-28","2 ปี 11 เดือน","",0],["hritd1","2023-07-01","3 ปี 1 เดือน","",0],["jakapat","2023-06-26","3 ปี 1 เดือน","",0],["tfcoil","2023-07-01","3 ปี 1 เดือน","",0],["groupmech","2023-07-01","3 ปี 1 เดือน","",0],["acplast","2023-05-21","3 ปี 2 เดือน","",0],["teppap","2023-04-19","3 ปี 3 เดือน","",0],["zeekdesign","2024-05-11","2 ปี 2 เดือน","",0],["tkhomecenter","2023-05-07","3 ปี 3 เดือน","",0],["mat","2023-05-07","3 ปี 3 เดือน","",0],["hres","2023-06-14","3 ปี 1 เดือน","",0],["168autopaints","2023-05-17","3 ปี 2 เดือน","",0],["kpf","2023-05-01","3 ปี 3 เดือน","",0],["moringaforu","2024-02-20","2 ปี 5 เดือน","",0],["hrmpcm","2023-04-18","3 ปี 3 เดือน","",0],["intersendmoney","2023-05-25","3 ปี 2 เดือน","",0],["stngroup","2023-08-23","2 ปี 11 เดือน","",0],["thana","2023-03-29","3 ปี 4 เดือน","",0],["hrpixelscctv","2023-05-01","3 ปี 3 เดือน","",0],["obarathailand","2023-04-13","3 ปี 3 เดือน","",0],["bestwellplus","2023-04-08","3 ปี 4 เดือน","",0],["buildnbird","2023-03-12","3 ปี 4 เดือน","",0],["sarapungroup","2023-04-06","3 ปี 4 เดือน","",0],["etmn","2024-07-22","2 ปี 0 เดือน","",0],["bigroup","2023-04-03","3 ปี 4 เดือน","",0],["gurucenter","2023-04-01","3 ปี 4 เดือน","",0],["pfmtechno","2023-04-23","3 ปี 3 เดือน","",0],["costplan","2023-08-11","2 ปี 11 เดือน","",0],["msm","2023-04-01","3 ปี 4 เดือน","",0],["jrcarbon","2023-03-16","3 ปี 4 เดือน","",0],["pineappleasia","2023-03-07","3 ปี 5 เดือน","",0],["wisdomvast","2023-03-03","3 ปี 5 เดือน","",0],["ntnthai","2023-03-03","3 ปี 5 เดือน","",0],["kvbglobal","2023-03-02","3 ปี 5 เดือน","",0],["icstgroup","2023-09-08","2 ปี 11 เดือน","",0],["lifesty2566","2023-03-01","3 ปี 5 เดือน","",0],["mendoriramen","2023-02-24","3 ปี 5 เดือน","",0],["amorn","2023-02-27","3 ปี 5 เดือน","",0],["idofruita","2023-03-01","3 ปี 5 เดือน","",0],["cafethai","2023-03-16","3 ปี 4 เดือน","",0],["phokkaphanstation","2023-02-26","3 ปี 5 เดือน","",0],["leesoonthai","2023-01-26","3 ปี 6 เดือน","",0],["vswoodintertrade","2023-03-15","3 ปี 4 เดือน","",0],["moddangmedia","2023-02-26","3 ปี 5 เดือน","",0],["fusionadvantec","2023-04-03","3 ปี 4 เดือน","",0],["9911giant","2023-04-01","3 ปี 4 เดือน","",0],["mashrimp","2023-02-16","3 ปี 5 เดือน","",0],["osn","2023-06-09","3 ปี 2 เดือน","",0],["cpceladon","2023-06-01","3 ปี 2 เดือน","",0],["mgparagonsales","2023-03-06","3 ปี 5 เดือน","",0],["theonehotel","2023-02-26","3 ปี 5 เดือน","",0],["mqphone","2023-07-06","3 ปี 1 เดือน","",0],["amber","2023-01-26","3 ปี 6 เดือน","",0],["hti","2024-01-16","2 ปี 6 เดือน","",0],["ppsfood","2023-01-22","3 ปี 6 เดือน","",0],["esh","2023-05-30","3 ปี 2 เดือน","",0],["bacominternetwork","2023-04-01","3 ปี 4 เดือน","",0],["taodang","2023-05-01","3 ปี 3 เดือน","",0],["smart","2023-01-07","3 ปี 7 เดือน","",0],["pingluck","2022-12-31","3 ปี 7 เดือน","",0],["builtinasset","2022-12-30","3 ปี 7 เดือน","",0],["markrinchocolate","2023-01-29","3 ปี 6 เดือน","",0],["ttrs","2023-03-01","3 ปี 5 เดือน","",0],["lbbintersteelworks","2022-12-22","3 ปี 7 เดือน","",0],["chokepanya","2022-12-18","3 ปี 7 เดือน","",0],["tadano","2022-12-23","3 ปี 7 เดือน","",0],["gadhouse","2022-12-11","3 ปี 7 เดือน","",0],["aryuwatnursinghome","2022-12-08","3 ปี 8 เดือน","",0],["setupfurniture","2022-12-03","3 ปี 8 เดือน","",0],["tellscore","2022-12-01","3 ปี 8 เดือน","",0],["insightmech","2022-12-15","3 ปี 7 เดือน","",0],["thaithaiengineers","2023-03-14","3 ปี 4 เดือน","",0],["gpvhr","2022-12-01","3 ปี 8 เดือน","",0],["zhongbao2018","2024-07-18","2 ปี 0 เดือน","",0],["bsjproduction","2022-11-11","3 ปี 8 เดือน","",0],["royal152","2022-12-01","3 ปี 8 เดือน","",0],["fitdesignfitness","2022-10-28","3 ปี 9 เดือน","",0],["molpayment","2022-11-07","3 ปี 9 เดือน","",0],["siamgoldenrice","2022-10-27","3 ปี 9 เดือน","",0],["cosmedi","2022-10-24","3 ปี 9 เดือน","",0],["tpgroup","2022-10-29","3 ปี 9 เดือน","",0],["missrichme456","2022-10-22","3 ปี 9 เดือน","",0],["spiberthailand","2023-05-01","3 ปี 3 เดือน","",0],["momo","2022-10-22","3 ปี 9 เดือน","",0],["pongchomporn","2022-10-17","3 ปี 9 เดือน","",0],["advance","2022-10-09","3 ปี 10 เดือน","",0],["worldsurprise","2022-12-21","3 ปี 7 เดือน","",0],["agrothai","2022-10-11","3 ปี 9 เดือน","",0],["spgroup","2022-10-07","3 ปี 10 เดือน","",0],["goship","2022-10-02","3 ปี 10 เดือน","",0],["dnjpattaya","2022-10-01","3 ปี 10 เดือน","",0],["yashida2562","2022-09-18","3 ปี 10 เดือน","",0],["weekait","2022-10-01","3 ปี 10 เดือน","",0],["kinnsthebuta","2022-10-01","3 ปี 10 เดือน","",0],["buathong","2022-10-01","3 ปี 10 เดือน","",0],["mahasukgroup","2022-09-03","3 ปี 11 เดือน","",0],["chorerawon","2022-09-02","3 ปี 11 เดือน","",0],["ecopiling","2022-09-12","3 ปี 10 เดือน","",0],["nasafire","2022-08-30","3 ปี 11 เดือน","",0],["qualityplus","2022-09-01","3 ปี 11 เดือน","",0],["dichana","2022-08-26","3 ปี 11 เดือน","",0],["duangsirineo","2022-08-22","3 ปี 11 เดือน","",0],["centralgraden","2022-08-25","3 ปี 11 เดือน","",0],["doublev","2022-08-20","3 ปี 11 เดือน","",0],["wawa2559company","2022-08-16","3 ปี 11 เดือน","",0],["vl","2022-08-07","4 ปี 0 เดือน","",0],["playhouseth","2022-08-11","3 ปี 11 เดือน","",0],["sure5168","2022-08-25","3 ปี 11 เดือน","",0],["subpaiboon2022","2022-07-30","4 ปี 0 เดือน","",0],["hopfaddict","2022-08-02","4 ปี 0 เดือน","",0],["hrpeeramotosports","2022-08-06","4 ปี 0 เดือน","",0],["peerapun","2022-07-20","4 ปี 0 เดือน","",0],["tangmoptt","2022-07-26","4 ปี 0 เดือน","",0],["scac","2022-07-17","4 ปี 0 เดือน","",0],["10x","2022-07-16","4 ปี 0 เดือน","",0],["lazstep","2022-07-16","4 ปี 0 เดือน","",0],["limpiponggroup","2022-07-15","4 ปี 0 เดือน","",0],["platform","2024-01-01","2 ปี 7 เดือน","",0],["williamhr","2022-06-30","4 ปี 1 เดือน","",0],["forjuner","2022-07-01","4 ปี 1 เดือน","",0],["pmhgold","2022-07-01","4 ปี 1 เดือน","",0],["nanadentalclinic9949","2022-07-09","4 ปี 1 เดือน","",0],["poprockcase","2022-06-23","4 ปี 1 เดือน","",0],["vivace","2022-07-01","4 ปี 1 เดือน","",0],["opsta","2022-07-16","4 ปี 0 เดือน","",0],["gogreenlandscape","2022-06-25","4 ปี 1 เดือน","",0],["ttresidence","2022-07-09","4 ปี 1 เดือน","",0],["eakachaiphanit","2022-11-09","3 ปี 9 เดือน","",0],["thebutas","2022-06-05","4 ปี 2 เดือน","",0],["matkem","2022-05-04","4 ปี 3 เดือน","",0],["pcpck","2023-01-10","3 ปี 7 เดือน","",0],["phome","2022-05-30","4 ปี 2 เดือน","",0],["sakalai","2022-06-27","4 ปี 1 เดือน","",0],["yuwellthailand","2022-12-01","3 ปี 8 เดือน","",0],["holbeen","2022-05-21","4 ปี 2 เดือน","",0],["bungaasset","2022-06-01","4 ปี 2 เดือน","",0],["drfaucet","2022-06-30","4 ปี 1 เดือน","",0],["solartouch","2022-06-07","4 ปี 2 เดือน","",0],["ptsl","2022-05-22","4 ปี 2 เดือน","",0],["traveltech","2024-02-27","2 ปี 5 เดือน","",0],["civilizehotel","2022-06-01","4 ปี 2 เดือน","",0],["premiumcraftpizza","2022-05-21","4 ปี 2 เดือน","",0],["mariner2004","2022-05-01","4 ปี 3 เดือน","",0],["predictive","2022-04-25","4 ปี 3 เดือน","",0],["saladterrace","2022-05-21","4 ปี 2 เดือน","",0],["tsp","2022-06-05","4 ปี 2 เดือน","",0],["receptionmontri","2022-04-22","4 ปี 3 เดือน","",0],["apdistributor","2023-01-01","3 ปี 7 เดือน","",0],["rsminsure","2022-04-17","4 ปี 3 เดือน","",0],["triarchy","2022-06-18","4 ปี 1 เดือน","",0],["inblackgaming","2022-04-10","4 ปี 4 เดือน","",0],["taspow","2022-04-08","4 ปี 4 เดือน","",0],["tpngroup","2022-05-07","4 ปี 3 เดือน","",0],["siricharoen68","2022-04-02","4 ปี 4 เดือน","",0],["daybook","2022-03-28","4 ปี 4 เดือน","",0],["ddsinnotech","2022-03-26","4 ปี 4 เดือน","",0],["muenlitrade","2022-03-28","4 ปี 4 เดือน","",0],["crocoteam","2022-04-24","4 ปี 3 เดือน","",0],["active","2022-06-01","4 ปี 2 เดือน","",0],["ts93","2022-03-22","4 ปี 4 เดือน","",0],["siamimdee01","2022-03-21","4 ปี 4 เดือน","",0],["blessmotive","2022-03-10","4 ปี 5 เดือน","",0],["luckygroupe","2022-03-09","4 ปี 5 เดือน","",0],["3bs","2022-06-01","4 ปี 2 เดือน","",0],["sbsteel","2022-03-07","4 ปี 5 เดือน","",0],["rungtawee168","2022-03-11","4 ปี 4 เดือน","",0],["passionfood","2022-03-02","4 ปี 5 เดือน","",0],["senkohr","2022-03-21","4 ปี 4 เดือน","",0],["nrac","2022-03-01","4 ปี 5 เดือน","",0],["raygroup","2022-03-01","4 ปี 5 เดือน","",0],["tiamthep","2022-03-01","4 ปี 5 เดือน","",0],["porttakola","2022-07-05","4 ปี 1 เดือน","",0],["cnr","2022-02-26","4 ปี 5 เดือน","",0],["happyoilgroup","2022-02-25","4 ปี 5 เดือน","",0],["da","2022-02-26","4 ปี 5 เดือน","",0],["sasinichat","2022-02-22","4 ปี 5 เดือน","",0],["datthr","2022-02-19","4 ปี 5 เดือน","",0],["fuseculture","2022-02-17","4 ปี 5 เดือน","",0],["fathai","2022-02-06","4 ปี 6 เดือน","",0],["lmssct","2022-02-05","4 ปี 6 เดือน","",0],["goodymove","2022-02-04","4 ปี 6 เดือน","",0],["ppconcrete","2022-03-01","4 ปี 5 เดือน","",0],["thanasithgroup","2022-01-27","4 ปี 6 เดือน","",0],["thebalance","2022-01-27","4 ปี 6 เดือน","",0],["ultrafinath","2022-04-26","4 ปี 3 เดือน","",0],["lorsamthai","2022-01-13","4 ปี 6 เดือน","",0],["beachwalk2020","2022-01-08","4 ปี 7 เดือน","",0],["ckthailand","2021-12-29","4 ปี 7 เดือน","",0],["tweesakservice","2021-12-17","4 ปี 7 เดือน","",0],["jinmaoprint","2021-12-10","4 ปี 8 เดือน","",0],["delight88","2021-12-10","4 ปี 8 เดือน","",0],["kinetics","2022-02-26","4 ปี 5 เดือน","",0],["apple","2021-11-06","4 ปี 9 เดือน","",0],["linda","2021-10-24","4 ปี 9 เดือน","",0],["easyinsure","2021-10-22","4 ปี 9 เดือน","",0],["podduang","","126 ปี 7 เดือน","",0],["bizmartsgroup","","126 ปี 7 เดือน","",0],["ophaircare","","126 ปี 7 เดือน","",0],["lrc","2021-08-02","5 ปี 0 เดือน","",0],["43250","","126 ปี 7 เดือน","",0],["nalantapattaya","2021-07-20","5 ปี 0 เดือน","",0],["siamneon","","126 ปี 7 เดือน","",0],["hr945holding","2021-07-10","5 ปี 1 เดือน","",0],["centralhome","","126 ปี 7 เดือน","",0],["vlsound","","126 ปี 7 เดือน","",0],["opautotechhr","","126 ปี 7 เดือน","",0],["pirde","","126 ปี 7 เดือน","",0],["natara","","126 ปี 7 เดือน","",0],["thaiphasithi","2021-02-18","5 ปี 5 เดือน","",0],["ascon","2021-11-12","4 ปี 8 เดือน","",0],["mrcopplastic","2022-02-28","4 ปี 5 เดือน","",0],["novitatgroup","2021-10-30","4 ปี 9 เดือน","",0],["focus","2020-12-29","5 ปี 7 เดือน","",0],["atpro","2021-01-15","5 ปี 6 เดือน","",0]];
+
+let overrides = {};
+let customDomains = [];
+let visibleCount = 60;
+let activeFilter = "all";
+let searchQuery = "";
+let saveTimer = null;
+
+let advFilters = {
+  resp: "",
+  step: -1,
+  stepStatus: "incomplete",
+  soFrom: "",
+  soTo: "",
+  hasNote: ""
+};
+
+function maskToFlags(mask){
+  const arr = [];
+  for(let i=0;i<STEP_COUNT;i++) arr.push(!!(mask & (1<<i)));
+  return arr;
+}
+function flagsToMask(flags){
+  let m = 0;
+  flags.forEach((f,i)=>{ if(f) m |= (1<<i); });
+  return m;
+}
+
+function getRecords(){
+  const list = [];
+  BASE_DOMAINS.forEach(row=>{
+    const [domain, so, age, note, mask] = row;
+    const ov = overrides[domain];
+    list.push({
+      domain, so, age,
+      note: ov && ov.note !== undefined ? ov.note : note,
+      resp: ov && ov.resp !== undefined ? ov.resp : "",
+      flags: ov && ov.flags !== undefined ? maskToFlags(ov.flags) : maskToFlags(mask),
+      isCustom:false
+    });
+  });
+  customDomains.forEach(c=>{
+    list.push({
+      domain:c.domain, so:c.so||"", age:c.age||"", note:c.note||"", resp:c.resp||"",
+      flags:c.flags && c.flags.length===STEP_COUNT ? c.flags.slice() : new Array(STEP_COUNT).fill(false),
+      isCustom:true
+    });
+  });
+  return list;
+}
+
+async function loadStorage(){
+  try{
+    const ov = await window.storage.get('overrides', true);
+    overrides = ov && ov.value ? JSON.parse(ov.value) : {};
+  }catch(e){ overrides = {}; }
+  try{
+    const cd = await window.storage.get('custom-domains', true);
+    customDomains = cd && cd.value ? JSON.parse(cd.value) : [];
+  }catch(e){ customDomains = []; }
+}
+
+function queueSave(){
+  if(saveTimer) clearTimeout(saveTimer);
+  saveTimer = setTimeout(doSave, 500);
+}
+async function doSave(){
+  try{
+    await window.storage.set('overrides', JSON.stringify(overrides), true);
+    await window.storage.set('custom-domains', JSON.stringify(customDomains), true);
+    flashSaved();
+  }catch(e){
+    console.error('save failed', e);
+  }
+}
+function flashSaved(){
+  const b = document.getElementById('saveBadge');
+  b.classList.add('show');
+  setTimeout(()=>b.classList.remove('show'), 1200);
+}
+
+function setFlag(domain, isCustom, stepIndex, value){
+  if(isCustom){
+    const c = customDomains.find(d=>d.domain===domain);
+    if(!c) return;
+    if(!c.flags || c.flags.length!==STEP_COUNT) c.flags = new Array(STEP_COUNT).fill(false);
+    c.flags[stepIndex] = value;
+  }else{
+    if(!overrides[domain]) overrides[domain] = {};
+    const base = BASE_DOMAINS.find(r=>r[0]===domain);
+    const currentMask = overrides[domain].flags !== undefined ? overrides[domain].flags : (base?base[4]:0);
+    const flags = maskToFlags(currentMask);
+    flags[stepIndex] = value;
+    overrides[domain].flags = flagsToMask(flags);
+  }
+  queueSave();
+}
+
+function setField(domain, isCustom, field, value){
+  if(isCustom){
+    const c = customDomains.find(d=>d.domain===domain);
+    if(!c) return;
+    c[field] = value;
+  }else{
+    if(!overrides[domain]) overrides[domain] = {};
+    overrides[domain][field] = value;
+  }
+  queueSave();
+}
+
+function deleteCustom(domain){
+  customDomains = customDomains.filter(d=>d.domain!==domain);
+  queueSave();
+  render();
+}
+
+function computeStatus(flags){
+  const n = flags.filter(Boolean).length;
+  if(n===0) return 'notstarted';
+  if(n===STEP_COUNT) return 'done';
+  return 'progress';
+}
+
+function filteredRecords(){
+  let list = getRecords();
+  if(searchQuery){
+    const q = searchQuery.toLowerCase();
+    list = list.filter(r=>r.domain.toLowerCase().includes(q));
+  }
+  if(activeFilter==='custom'){
+    list = list.filter(r=>r.isCustom);
+  }else if(activeFilter!=='all'){
+    list = list.filter(r=>computeStatus(r.flags)===activeFilter);
+  }
+  if(advFilters.resp){
+    list = list.filter(r=>(r.resp||'').trim()===advFilters.resp);
+  }
+  if(advFilters.step >= 0){
+    const idx = advFilters.step;
+    if(advFilters.stepStatus==='complete'){
+      list = list.filter(r=>r.flags[idx]===true);
+    }else{
+      list = list.filter(r=>r.flags[idx]!==true);
+    }
+  }
+  if(advFilters.soFrom){
+    list = list.filter(r=>r.so && r.so >= advFilters.soFrom);
+  }
+  if(advFilters.soTo){
+    list = list.filter(r=>r.so && r.so <= advFilters.soTo);
+  }
+  if(advFilters.hasNote==='yes'){
+    list = list.filter(r=>(r.note||'').trim().length>0);
+  }else if(advFilters.hasNote==='no'){
+    list = list.filter(r=>!(r.note||'').trim());
+  }
+  list.sort((a,b)=>{
+    if(a.isCustom!==b.isCustom) return a.isCustom ? -1 : 1;
+    return a.domain.localeCompare(b.domain);
+  });
+  return list;
+}
+
+function countActiveAdvFilters(){
+  let n = 0;
+  if(advFilters.resp) n++;
+  if(advFilters.step >= 0) n++;
+  if(advFilters.soFrom) n++;
+  if(advFilters.soTo) n++;
+  if(advFilters.hasNote) n++;
+  return n;
+}
+
+function updateRespDatalist(){
+  const dl = document.getElementById('respDatalist');
+  const respValues = new Set();
+  getRecords().forEach(r=>{ if(r.resp && r.resp.trim()) respValues.add(r.resp.trim()); });
+  const sorted = Array.from(respValues).sort((a,b)=>a.localeCompare(b));
+  dl.innerHTML = sorted.map(v=>`<option value="${escAttr(v)}"></option>`).join('');
+}
+
+function populateAdvOptions(){
+  const respSelect = document.getElementById('filterResp');
+  const respValues = new Set();
+  getRecords().forEach(r=>{ if(r.resp && r.resp.trim()) respValues.add(r.resp.trim()); });
+  const sortedResp = Array.from(respValues).sort((a,b)=>a.localeCompare(b));
+  const currentResp = respSelect.value;
+  respSelect.innerHTML = '<option value="">ทั้งหมด</option>' + sortedResp.map(v=>`<option value="${escAttr(v)}">${escHtml(v)}</option>`).join('');
+  respSelect.value = sortedResp.includes(currentResp) ? currentResp : "";
+
+  const stepSelect = document.getElementById('filterStep');
+  if(stepSelect.options.length <= 1){
+    stepSelect.innerHTML = '<option value="-1">ทุกขั้นตอน</option>' + STEP_LABELS.map((l,i)=>`<option value="${i}">${escHtml(l)}</option>`).join('');
+  }
+}
+
+function ringSvg(done){
+  const pct = done/STEP_COUNT;
+  const r = 14, c = 2*Math.PI*r;
+  const off = c * (1-pct);
+  const full = pct===1 ? 'full' : '';
+  return `<div class="ring">
+    <svg width="34" height="34" viewBox="0 0 34 34">
+      <circle class="bgc" cx="17" cy="17" r="${r}" fill="none" stroke-width="3.5"/>
+      <circle class="fgc ${full}" cx="17" cy="17" r="${r}" fill="none" stroke-width="3.5" stroke-dasharray="${c}" stroke-dashoffset="${off}"/>
+    </svg>
+    <div class="ring-label">${done}/${STEP_COUNT}</div>
+  </div>`;
+}
+
+function checkSvg(){
+  return `<svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>`;
+}
+
+function render(){
+  const all = filteredRecords();
+  const shown = all.slice(0, visibleCount);
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('emptyState');
+
+  if(all.length===0){
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+  }else{
+    empty.style.display = 'none';
+    tbody.innerHTML = shown.map(r=>{
+      const doneCount = r.flags.filter(Boolean).length;
+      const cbs = r.flags.map((f,i)=>{
+        return `<td><button class="cb ${f?'on':''}" data-domain="${escAttr(r.domain)}" data-custom="${r.isCustom}" data-step="${i}" title="${STEP_LABELS[i]}">${checkSvg()}</button></td>`;
+      }).join('');
+      return `<tr>
+        <td class="domcol">
+          <div class="domain">${escHtml(r.domain)} ${r.isCustom?'<span class="new">เพิ่มเอง</span>':''}</div>
+          <div class="meta">
+            <span>${r.so ? r.so : '—'}</span>
+            <input class="resp-input" list="respDatalist" data-domain="${escAttr(r.domain)}" data-custom="${r.isCustom}" data-field="resp" value="${escAttr(r.resp||'')}" placeholder="ผู้ดูแล">
+            <input class="note-input" data-domain="${escAttr(r.domain)}" data-custom="${r.isCustom}" data-field="note" value="${escAttr(r.note||'')}" placeholder="หมายเหตุ">
+          </div>
+        </td>
+        ${cbs}
+        <td>${ringSvg(doneCount)}</td>
+        <td class="delcol">${r.isCustom ? `<button class="delbtn" data-domain="${escAttr(r.domain)}" title="ลบโดเมน"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></button>` : ''}</td>
+      </tr>`;
+    }).join('');
+  }
+
+  document.getElementById('loadMoreBtn').style.display = all.length > visibleCount ? 'block' : 'none';
+  document.getElementById('showingCount').textContent = `แสดง ${shown.length} จาก ${all.length} รายการ`;
+
+  const recAll = getRecords();
+  document.getElementById('statTotal').textContent = recAll.length;
+  document.getElementById('statDone').textContent = recAll.filter(r=>computeStatus(r.flags)==='done').length;
+  document.getElementById('statProgress').textContent = recAll.filter(r=>computeStatus(r.flags)==='progress').length;
+  document.getElementById('statNotStarted').textContent = recAll.filter(r=>computeStatus(r.flags)==='notstarted').length;
+
+  const advCountEl = document.getElementById('advCount');
+  const n = countActiveAdvFilters();
+  if(n>0){
+    advCountEl.style.display = 'inline-block';
+    advCountEl.textContent = n;
+  }else{
+    advCountEl.style.display = 'none';
+  }
+
+  updateRespDatalist();
+  if(advPanel.style.display !== 'none'){
+    populateAdvOptions();
+  }
+}
+
+function escHtml(s){
+  return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function escAttr(s){ return escHtml(s); }
+
+document.getElementById('tbody').addEventListener('click', e=>{
+  const cb = e.target.closest('.cb');
+  if(cb){
+    const domain = cb.dataset.domain;
+    const isCustom = cb.dataset.custom === 'true';
+    const step = parseInt(cb.dataset.step, 10);
+    const nowOn = !cb.classList.contains('on');
+    setFlag(domain, isCustom, step, nowOn);
+    render();
+    return;
+  }
+  const del = e.target.closest('.delbtn');
+  if(del){
+    deleteCustom(del.dataset.domain);
+    return;
+  }
+});
+
+document.getElementById('tbody').addEventListener('change', e=>{
+  const input = e.target.closest('input[data-field]');
+  if(input){
+    setField(input.dataset.domain, input.dataset.custom==='true', input.dataset.field, input.value.trim());
+    if(input.dataset.field==='resp'){
+      updateRespDatalist();
+    }
+  }
+});
+
+document.getElementById('searchInput').addEventListener('input', e=>{
+  searchQuery = e.target.value;
+  visibleCount = 60;
+  render();
+});
+
+document.getElementById('filterChips').addEventListener('click', e=>{
+  const chip = e.target.closest('.chip');
+  if(!chip) return;
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  chip.classList.add('active');
+  activeFilter = chip.dataset.filter;
+  visibleCount = 60;
+  render();
+});
+
+document.getElementById('loadMoreBtn').addEventListener('click', ()=>{
+  visibleCount += 100;
+  render();
+});
+
+const advPanel = document.getElementById('advPanel');
+document.getElementById('toggleAdvBtn').addEventListener('click', ()=>{
+  const isHidden = advPanel.style.display === 'none';
+  advPanel.style.display = isHidden ? 'flex' : 'none';
+  document.getElementById('toggleAdvBtn').classList.toggle('active', isHidden);
+  if(isHidden) populateAdvOptions();
+});
+
+document.getElementById('filterResp').addEventListener('change', e=>{
+  advFilters.resp = e.target.value;
+  visibleCount = 60;
+  render();
+});
+document.getElementById('filterStep').addEventListener('change', e=>{
+  advFilters.step = parseInt(e.target.value, 10);
+  visibleCount = 60;
+  render();
+});
+document.getElementById('filterStepStatus').addEventListener('change', e=>{
+  advFilters.stepStatus = e.target.value;
+  visibleCount = 60;
+  render();
+});
+document.getElementById('filterSoFrom').addEventListener('change', e=>{
+  advFilters.soFrom = e.target.value;
+  visibleCount = 60;
+  render();
+});
+document.getElementById('filterSoTo').addEventListener('change', e=>{
+  advFilters.soTo = e.target.value;
+  visibleCount = 60;
+  render();
+});
+document.getElementById('filterHasNote').addEventListener('change', e=>{
+  advFilters.hasNote = e.target.value;
+  visibleCount = 60;
+  render();
+});
+document.getElementById('clearAdvBtn').addEventListener('click', ()=>{
+  advFilters = { resp:"", step:-1, stepStatus:"incomplete", soFrom:"", soTo:"", hasNote:"" };
+  document.getElementById('filterResp').value = "";
+  document.getElementById('filterStep').value = "-1";
+  document.getElementById('filterStepStatus').value = "incomplete";
+  document.getElementById('filterSoFrom').value = "";
+  document.getElementById('filterSoTo').value = "";
+  document.getElementById('filterHasNote').value = "";
+  visibleCount = 60;
+  render();
+});
+
+const modalBg = document.getElementById('modalBg');
+document.getElementById('openAddBtn').addEventListener('click', ()=>{
+  document.getElementById('newDomain').value='';
+  document.getElementById('newSo').value='';
+  document.getElementById('newResp').value='';
+  document.getElementById('newNote').value='';
+  document.getElementById('domainErr').style.display='none';
+  modalBg.style.display='flex';
+  document.getElementById('newDomain').focus();
+});
+document.getElementById('cancelAddBtn').addEventListener('click', ()=>{ modalBg.style.display='none'; });
+modalBg.addEventListener('click', e=>{ if(e.target===modalBg) modalBg.style.display='none'; });
+
+document.getElementById('confirmAddBtn').addEventListener('click', ()=>{
+  const domain = document.getElementById('newDomain').value.trim().toLowerCase();
+  const errEl = document.getElementById('domainErr');
+  const exists = BASE_DOMAINS.some(r=>r[0]===domain) || customDomains.some(c=>c.domain===domain);
+  if(!domain || exists){
+    errEl.style.display='block';
+    return;
+  }
+  errEl.style.display='none';
+  const so = document.getElementById('newSo').value;
+  const resp = document.getElementById('newResp').value.trim();
+  const note = document.getElementById('newNote').value.trim();
+  customDomains.push({
+    domain, so, age:'', note, resp,
+    flags:new Array(STEP_COUNT).fill(false)
+  });
+  queueSave();
+  modalBg.style.display='none';
+  activeFilter='all';
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  document.querySelector('.chip[data-filter="all"]').classList.add('active');
+  searchQuery='';
+  document.getElementById('searchInput').value='';
+  render();
+});
+
+(async function init(){
+  await loadStorage();
+  populateAdvOptions();
+  updateRespDatalist();
+  render();
+})();
+</script>
+</body>
+</html>
